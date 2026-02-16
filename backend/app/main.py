@@ -17,7 +17,7 @@ expenses_db: List[Expense] = []
 @app.post("/expenses")
 def add_expense(expense: Expense):
     expense_id = str(uuid4())
-    stored_expense = expense.dict()
+    stored_expense = expense.model_dump()  # Use model_dump instead of dict
     stored_expense['id'] = expense_id
     expenses_db.append(stored_expense)
     return {"id": expense_id}
